@@ -427,3 +427,54 @@ NoiseBench의 구조는 세 가지 규칙으로 압축된다.
 3. **모든 변경은 두 층위로 기록된다.** 레코드의 `noise` 이벤트(무엇이 어떻게)와
    실행의 manifest(얼마나·어떤 해시로). 두 층위의 카운트가 다를 수 있고, 그
    차이 자체가 정보다(복제 연산자의 이벤트 승계).
+
+## 구현 구조와 검증 경로
+
+Reproducible paper-grounded noise injection for language benchmarks
+
+
+### 실행과 구성
+
+`src/noisebench/__main__.py`, `src/noisebench/cli.py`, `pyproject.toml`, `src/noisebench/__init__.py`, `src/noisebench/audit.py`, `src/noisebench/catalog.py`, `src/noisebench/download.py`, `src/noisebench/example_report.py`
+
+### 코드에서 찾을 수 있는 동작
+
+| 구현 위치 | 함수 또는 타입 |
+|---|---|
+| `src/noisebench/cli.py` | `find_project_root`, `_parse_param`, `build_parser`, `_direct_config`, `main` |
+| `src/noisebench/audit.py` | `_has_target`, `audit_normalized`, `_write_markdown` |
+| `src/noisebench/catalog.py` | `DatasetInfo`, `names` |
+| `src/noisebench/download.py` | `_download_file`, `_safe_extract_tar`, `_clone_pinned`, `_download_mmlu`, `_download_bbh` |
+| `src/noisebench/example_report.py` | `_seed`, `_input_field`, `_config`, `_applicability`, `_select_samples` |
+| `src/noisebench/io.py` | `sha256_file`, `stable_hash`, `read_jsonl`, `write_jsonl`, `write_json` |
+
+### 소스 배치
+
+추적 파일이 있는 주요 경로는 `src/`, `docs/`, `data/`입니다.
+
+### 변경 검증
+
+관련 검사는 `tests/test_operators.py`, `tests/test_pipeline.py`에서 확인할 수 있습니다.
+
+### 관련 프로젝트 문서
+
+`docs/EXPERIMENT_DESIGN.md`
+
+### 적용 문서
+
+- `docs/ARCHITECTURE.md` (429행)
+
+### 구성요소 간 처리 흐름
+
+- `src/noisebench/cli.py:97` · `main` → {`build_parser`, `find_project_root`, `_direct_config`}
+- `src/noisebench/audit.py:33` · `audit_normalized` → {`_write_markdown`, `_has_target`}
+- `src/noisebench/download.py:121` · `_download_mmlu` → {`_download_file`, `_safe_extract_tar`}
+- `src/noisebench/example_report.py:133` · `_block` → {`_clip`}
+
+### 테스트로 고정한 동작
+
+- test_symmetric_label_flip_changes_exact_selected_count (`tests/test_operators.py`)
+- test_asymmetric_label_flip_uses_transition_map (`tests/test_operators.py`)
+- test_pipeline_writes_auditable_reproducible_run (`tests/test_pipeline.py`)
+
+검토 기준 커밋은 `4454037d8eed9fc1149f0b8f53e889e5dc9f5ca4`입니다.
