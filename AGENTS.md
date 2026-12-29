@@ -37,3 +37,22 @@ python3 -m pytest -q tests/test_operators.py
 2. 커밋하고 push한 뒤 `git ls-remote origin HEAD`가 내 커밋과 같은지 확인했다.
 3. 보고에 바뀐 점, 실행한 명령과 결과, 하지 못한 확인을 적었다.
 <!-- repo-navigation:end -->
+
+<!-- local-model:begin -->
+## 로컬 모델에 맡겨 볼 일
+
+새 PC에서 Muse Glimmer 30B나 Qwen4-35B-A3B 같은 로컬 모델로 작업할 때 이 목록에서 고른다. 두 모델은 글과 이미지를 읽고 글만 쓴다. 이 저장소에서 돌려 본 기록은 아직 없으니(2026-12-29) 한 번에 한 가지만 맡기고, 위 규칙과 검사로 결과를 확인한다.
+
+- `src/noisebench/operators.py`의 `random_swap`과 `random_deletion`에 한 단어·빈 문장 시험을 `tests/test_operators.py`에 추가
+- `src/noisebench/normalize.py`의 `_bbh`와 `_svamp` 변환에서 정답이나 문항 번호가 빠진 행 처리 버그 찾기
+- `src/noisebench/audit.py`의 점검 보고서에 데이터셋별 빈 정답 수를 넣고 `tests/test_pipeline.py`에 시험 추가
+- `docs/NOISE_SPEC.md`의 잡음 종류와 `src/noisebench/operators.py`의 함수를 대조해 빠진 설명 찾기
+- `src/noisebench/example_report.py`로 만든 보기에서 원문과 변형문을 읽고 의도와 다른 변형 분류
+- `references.bib`와 `docs/LITERATURE.md`의 논문 제목·연도·인용 이름 대조
+
+로컬 모델만으로 안 되는 일:
+
+- 원본 데이터셋 내려받기
+- 잡음을 넣은 자료로 도는 GPU 학습과 평가
+- 인용한 논문의 원문 확인
+<!-- local-model:end -->
