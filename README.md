@@ -13,33 +13,33 @@ The project keeps three concerns separate:
 3. `data/generated`: noisy records plus a run manifest and per-record audit trail.
 
 <!-- code-structure:begin -->
-## Code structure
+## Architecture
 
 [**Data flow, change impact, tests and maintenance →**](./docs/code-atlas.md)
 
-![noisebench · Code structure](./docs/code-structure.svg)
+![noisebench · Architecture](./docs/code-structure.svg)
 
-[Full-size SVG](./docs/code-structure.svg) · [Source tree `5f48a4bcf1`](https://github.com/33modeling/noisebench/tree/5f48a4bcf15e23b6b595298cf828aab69d2e1400)
+[Full-size SVG](./docs/code-structure.svg) · [Source tree `cdaf62e096`](https://github.com/33modeling/noisebench/tree/cdaf62e096a487bd44a19cf7afdc5df7ab46e954)
 
 <details>
 <summary>Source paths and references</summary>
 
-- [`src/noisebench/cli.py`](https://github.com/33modeling/noisebench/blob/5f48a4bcf15e23b6b595298cf828aab69d2e1400/src/noisebench/cli.py)
-  - [L9](https://github.com/33modeling/noisebench/blob/5f48a4bcf15e23b6b595298cf828aab69d2e1400/src/noisebench/cli.py#L9) imports → [`src/noisebench/audit.py`](https://github.com/33modeling/noisebench/blob/5f48a4bcf15e23b6b595298cf828aab69d2e1400/src/noisebench/audit.py)
-  - [L11](https://github.com/33modeling/noisebench/blob/5f48a4bcf15e23b6b595298cf828aab69d2e1400/src/noisebench/cli.py#L11) imports → [`src/noisebench/download.py`](https://github.com/33modeling/noisebench/blob/5f48a4bcf15e23b6b595298cf828aab69d2e1400/src/noisebench/download.py)
-  - [L15](https://github.com/33modeling/noisebench/blob/5f48a4bcf15e23b6b595298cf828aab69d2e1400/src/noisebench/cli.py#L15) imports → [`src/noisebench/pipeline.py`](https://github.com/33modeling/noisebench/blob/5f48a4bcf15e23b6b595298cf828aab69d2e1400/src/noisebench/pipeline.py)
-- [`src/noisebench/__main__.py`](https://github.com/33modeling/noisebench/blob/5f48a4bcf15e23b6b595298cf828aab69d2e1400/src/noisebench/__main__.py)
-  - [L1](https://github.com/33modeling/noisebench/blob/5f48a4bcf15e23b6b595298cf828aab69d2e1400/src/noisebench/__main__.py#L1) imports → [`src/noisebench/cli.py`](https://github.com/33modeling/noisebench/blob/5f48a4bcf15e23b6b595298cf828aab69d2e1400/src/noisebench/cli.py)
-- [`src/noisebench/audit.py`](https://github.com/33modeling/noisebench/blob/5f48a4bcf15e23b6b595298cf828aab69d2e1400/src/noisebench/audit.py)
-  - [L7](https://github.com/33modeling/noisebench/blob/5f48a4bcf15e23b6b595298cf828aab69d2e1400/src/noisebench/audit.py#L7) imports → [`src/noisebench/catalog.py`](https://github.com/33modeling/noisebench/blob/5f48a4bcf15e23b6b595298cf828aab69d2e1400/src/noisebench/catalog.py)
-- [`src/noisebench/cli.py:97`](https://github.com/33modeling/noisebench/blob/5f48a4bcf15e23b6b595298cf828aab69d2e1400/src/noisebench/cli.py#L97) · [`main`](https://github.com/33modeling/noisebench/blob/5f48a4bcf15e23b6b595298cf828aab69d2e1400/src/noisebench/cli.py#L97)
-  - [L98](https://github.com/33modeling/noisebench/blob/5f48a4bcf15e23b6b595298cf828aab69d2e1400/src/noisebench/cli.py#L98) calls → [`build_parser`](https://github.com/33modeling/noisebench/blob/5f48a4bcf15e23b6b595298cf828aab69d2e1400/src/noisebench/cli.py#L39)
-  - [L100](https://github.com/33modeling/noisebench/blob/5f48a4bcf15e23b6b595298cf828aab69d2e1400/src/noisebench/cli.py#L100) calls → [`find_project_root`](https://github.com/33modeling/noisebench/blob/5f48a4bcf15e23b6b595298cf828aab69d2e1400/src/noisebench/cli.py#L18)
-  - [L118](https://github.com/33modeling/noisebench/blob/5f48a4bcf15e23b6b595298cf828aab69d2e1400/src/noisebench/cli.py#L118) calls → [`_direct_config`](https://github.com/33modeling/noisebench/blob/5f48a4bcf15e23b6b595298cf828aab69d2e1400/src/noisebench/cli.py#L79)
+- [`src/noisebench/cli.py`](https://github.com/33modeling/noisebench/blob/cdaf62e096a487bd44a19cf7afdc5df7ab46e954/src/noisebench/cli.py)
+  - [L9](https://github.com/33modeling/noisebench/blob/cdaf62e096a487bd44a19cf7afdc5df7ab46e954/src/noisebench/cli.py#L9) imports → [`src/noisebench/audit.py`](https://github.com/33modeling/noisebench/blob/cdaf62e096a487bd44a19cf7afdc5df7ab46e954/src/noisebench/audit.py)
+  - [L11](https://github.com/33modeling/noisebench/blob/cdaf62e096a487bd44a19cf7afdc5df7ab46e954/src/noisebench/cli.py#L11) imports → [`src/noisebench/download.py`](https://github.com/33modeling/noisebench/blob/cdaf62e096a487bd44a19cf7afdc5df7ab46e954/src/noisebench/download.py)
+  - [L15](https://github.com/33modeling/noisebench/blob/cdaf62e096a487bd44a19cf7afdc5df7ab46e954/src/noisebench/cli.py#L15) imports → [`src/noisebench/pipeline.py`](https://github.com/33modeling/noisebench/blob/cdaf62e096a487bd44a19cf7afdc5df7ab46e954/src/noisebench/pipeline.py)
+- [`src/noisebench/__main__.py`](https://github.com/33modeling/noisebench/blob/cdaf62e096a487bd44a19cf7afdc5df7ab46e954/src/noisebench/__main__.py)
+  - [L1](https://github.com/33modeling/noisebench/blob/cdaf62e096a487bd44a19cf7afdc5df7ab46e954/src/noisebench/__main__.py#L1) imports → [`src/noisebench/cli.py`](https://github.com/33modeling/noisebench/blob/cdaf62e096a487bd44a19cf7afdc5df7ab46e954/src/noisebench/cli.py)
+- [`src/noisebench/audit.py`](https://github.com/33modeling/noisebench/blob/cdaf62e096a487bd44a19cf7afdc5df7ab46e954/src/noisebench/audit.py)
+  - [L7](https://github.com/33modeling/noisebench/blob/cdaf62e096a487bd44a19cf7afdc5df7ab46e954/src/noisebench/audit.py#L7) imports → [`src/noisebench/catalog.py`](https://github.com/33modeling/noisebench/blob/cdaf62e096a487bd44a19cf7afdc5df7ab46e954/src/noisebench/catalog.py)
+- [`src/noisebench/cli.py:97`](https://github.com/33modeling/noisebench/blob/cdaf62e096a487bd44a19cf7afdc5df7ab46e954/src/noisebench/cli.py#L97) · [`main`](https://github.com/33modeling/noisebench/blob/cdaf62e096a487bd44a19cf7afdc5df7ab46e954/src/noisebench/cli.py#L97)
+  - [L98](https://github.com/33modeling/noisebench/blob/cdaf62e096a487bd44a19cf7afdc5df7ab46e954/src/noisebench/cli.py#L98) calls → [`build_parser`](https://github.com/33modeling/noisebench/blob/cdaf62e096a487bd44a19cf7afdc5df7ab46e954/src/noisebench/cli.py#L39)
+  - [L100](https://github.com/33modeling/noisebench/blob/cdaf62e096a487bd44a19cf7afdc5df7ab46e954/src/noisebench/cli.py#L100) calls → [`find_project_root`](https://github.com/33modeling/noisebench/blob/cdaf62e096a487bd44a19cf7afdc5df7ab46e954/src/noisebench/cli.py#L18)
+  - [L118](https://github.com/33modeling/noisebench/blob/cdaf62e096a487bd44a19cf7afdc5df7ab46e954/src/noisebench/cli.py#L118) calls → [`_direct_config`](https://github.com/33modeling/noisebench/blob/cdaf62e096a487bd44a19cf7afdc5df7ab46e954/src/noisebench/cli.py#L79)
 
 Related tests
 
-- [`tests/test_pipeline.py:10`](https://github.com/33modeling/noisebench/blob/5f48a4bcf15e23b6b595298cf828aab69d2e1400/tests/test_pipeline.py#L10) → [`src/noisebench/pipeline.py`](https://github.com/33modeling/noisebench/blob/5f48a4bcf15e23b6b595298cf828aab69d2e1400/src/noisebench/pipeline.py)
+- [`tests/test_pipeline.py:10`](https://github.com/33modeling/noisebench/blob/cdaf62e096a487bd44a19cf7afdc5df7ab46e954/tests/test_pipeline.py#L10) → [`src/noisebench/pipeline.py`](https://github.com/33modeling/noisebench/blob/cdaf62e096a487bd44a19cf7afdc5df7ab46e954/src/noisebench/pipeline.py)
 
 [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) · [docs/CODE.md](./docs/CODE.md)
 
